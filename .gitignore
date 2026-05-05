@@ -1,0 +1,77 @@
+# =========================
+# Python
+# =========================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# =========================
+# Logs (your framework)
+# =========================
+logs/
+*.log
+*.jsonl
+
+# Framework runtime outputs
+error_dna.json
+repair_plan.json
+pending_prompt.txt
+
+# =========================
+# Context / caches
+# =========================
+context/cache.json
+context/project_summary.json
+
+# =========================
+# AI / LLM artifacts
+# =========================
+*.gguf
+*.bin
+models/
+*.cache
+
+# =========================
+# OS junk
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# IDEs
+# =========================
+.vscode/
+.idea/
+*.swp
+
+# =========================
+# Test / output builds
+# =========================
+output/
+projects/
+plans/
+backups/
+
+# =========================
+# Coverage / testing
+# =========================
+.coverage
+htmlcov/
+.pytest_cache/
+
+# =========================
+# Misc
+# =========================
+*.tmp
+*.bak

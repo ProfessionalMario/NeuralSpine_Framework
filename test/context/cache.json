@@ -1,0 +1,27 @@
+{
+  "test.py": {
+    "hash": "a9a998fcac6b70924e74be68127998b1962135e666f03bb6f9c1bb98ce903af7",
+    "summary": {
+      "file": "test.py",
+      "intent": "Executes logic for file.",
+      "index": {
+        "calculate_velocity(coords, time_delta) -> None": "Executes logic for function.",
+        "main() -> None": "The function calculates velocities based on coordinates and a time delta, then sums those velocities to produce a final result."
+      },
+      "classes": {},
+      "dependencies": [],
+      "docstring": "-------- test --------\nDemo target script \u2014 intentionally broken for NeuralSpine to detect and heal.\nBug: time_delta = 0 causes ZeroDivisionError inside calculate_velocity().\nThe surgeon will capture this crash, build a prompt, and (if an LLM is\nconnected) apply a fix automatically.\n-------- test --------"
+    }
+  },
+  "__init__.py": {
+    "hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "summary": {
+      "file": "__init__.py",
+      "intent": "Minimal file logic.",
+      "index": {},
+      "classes": {},
+      "dependencies": [],
+      "docstring": ""
+    }
+  }
+}

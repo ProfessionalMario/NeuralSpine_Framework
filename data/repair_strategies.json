@@ -1,0 +1,28 @@
+{
+  "strategies": {
+    "ZeroDivisionError": "Add a guard immediately before line {crash_line} that raises a descriptive ValueError when {suspect} is zero. Never perform division without validating the denominator first.",
+    "TypeError": "Validate argument types at the entry of '{crash_fn}'. Use isinstance() checks and raise TypeError with a clear message if types are wrong.",
+    "AttributeError": "Verify the object has the expected attribute before accessing it. Use hasattr() or isinstance() to guard the access in '{crash_fn}'.",
+    "IndexError": "Validate that every index access in '{crash_fn}' is within bounds. Check len() before indexing.",
+    "KeyError": "Replace direct bracket access with dict.get(key, default) or guard with 'if key in dict' before the access in '{crash_fn}'.",
+    "ValueError": "Add explicit input validation at the entry of '{crash_fn}' — check value ranges and raise ValueError with a descriptive message on bad input.",
+    "NameError": "Ensure all variables used in '{crash_fn}' are assigned before use. Check for typos and correct scoping.",
+    "RuntimeError": "Inspect tensor shapes before the operation on line {crash_line}. Print/log shapes and verify broadcasting rules are satisfied.",
+    "RecursionError": "Add a base case or explicit depth guard to '{crash_fn}' to prevent infinite recursion.",
+    "_default": "Investigate line {crash_line} in '{crash_fn}' and apply a targeted fix that preserves the function's original intent."
+  },
+  "rule_tags": {
+    "ZeroDivisionError":   ["division", "zero", "validat", "arithmetic"],
+    "TypeError":           ["type", "argument", "validat"],
+    "AttributeError":      ["attribute", "hasattr", "object", "validat"],
+    "IndexError":          ["bound", "index", "len", "validat"],
+    "KeyError":            ["key", "dict", ".get(", "validat"],
+    "ValueError":          ["validat", "range", "argument"],
+    "NameError":           ["assign", "scope", "variable"],
+    "ImportError":         ["import", "module", "install"],
+    "ModuleNotFoundError": ["import", "module", "install"],
+    "RuntimeError":        ["tensor", "shape", "device", "loop"],
+    "RecursionError":      ["recursion", "base case", "loop"],
+    "AssertionError":      ["assert", "validat", "state"]
+  }
+}

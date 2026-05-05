@@ -1,0 +1,40 @@
+{
+  "project_name": "test",
+  "tree": {
+    "root": "test",
+    "structure": [
+      {
+        "folder": "",
+        "files": [
+          "test.py",
+          "__init__.py"
+        ]
+      }
+    ]
+  },
+  "dependencies": {
+    "test.py": [],
+    "__init__.py": []
+  },
+  "map": [
+    {
+      "file": "test.py",
+      "intent": "Executes logic for file.",
+      "index": {
+        "calculate_velocity(coords, time_delta) -> None": "Executes logic for function.",
+        "main() -> None": "The function calculates velocities based on coordinates and a time delta, then sums those velocities to produce a final result."
+      },
+      "classes": {},
+      "dependencies": [],
+      "docstring": "-------- test --------\nDemo target script \u2014 intentionally broken for NeuralSpine to detect and heal.\nBug: time_delta = 0 causes ZeroDivisionError inside calculate_velocity().\nThe surgeon will capture this crash, build a prompt, and (if an LLM is\nconnected) apply a fix automatically.\n-------- test --------"
+    },
+    {
+      "file": "__init__.py",
+      "intent": "Minimal file logic.",
+      "index": {},
+      "classes": {},
+      "dependencies": [],
+      "docstring": ""
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+it roughly handles ctrl c, add something to capture that safely, then the target is not getting updated, it forgets the target for every run. not being configured properly. currently fails to save and load two steps like plan and then simulate with test. it doesn't seem to store them and execute the steps correctly, the cli interaction looks good, but is there any way to make it even more cool looking ? just minimally of course. does it actually work if the problem is across modules ? does it always attach debugflow launch to the project root's main entry point ? nothing gets written into target log, remove it if its actually useless. does the context-stream actually get the target project root or executes on the main framework ? because it seem to take extremely long time. make it print the debugflow entry point it gets handed over and same for context-stream, because it feels blind. why do i not see cache.json next to project_summary.json, Arrange these into rel folders, the modules are more populated now. then i want the time summary too, like how long did the total process tool, why is it behaving like this ? im not expecting it to exit but not create these hallucations right ? build 
+  Describe the project to build: exit                     
+ENGINE: STUB MODE — prompts saved to logs/pending_prompt.txt
+BUILDER: LLM CONNECTED
+
+════════════════════════════════════════════════════════════
+📐 BUILD PLAN  —  Python Script
+   Project : exit
+   Files   : 2
+════════════════════════════════════════════════════════════
+  1. utils.py
+     Role : Pure helper functions used by the main script — no side effects.
+     Deps : none
+  2. main.py
+     Role : Main logic — orchestrates the described task. Includes if __name__ == '__main__'
+     Deps : utils.py
+════════════════════════════════════════════════════════════
+
+  Generating  utils.py ..., also where does this create the new build ? outside the framework only right ? inside another safe parent folder with all the child project folders right ? 

@@ -1,0 +1,20 @@
+# ── NeuralSpine Framework — Dependencies ──────────────────────────────────────
+#
+# Core (always required)
+# ─────────────────────
+# None beyond the Python standard library for stub/no-LLM mode.
+#
+# ── LLM inference (plug in your GGUF model) ──────────────────────────────────
+# Uncomment when you have a local .gguf model to connect:
+#
+# llama-cpp-python
+#
+# ── PyTorch (needed for ML workload targets) ──────────────────────────────────
+torch
+#
+# ── Cloud sync (optional — only needed for AWS S3 upload) ────────────────────
+# boto3
+#
+# ── DebugFlow ecosystem (optional enriched telemetry + SpineLink) ─────────────
+debugflow
+context_stream

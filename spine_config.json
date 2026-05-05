@@ -1,0 +1,6 @@
+{
+  "model_path": "X:\\models\\google_gemma-3-4b-it-Q5_K_M.gguf",
+  "backend": "vulkan",
+  "n_gpu_layers": 20,
+  "n_ctx": 4096
+}

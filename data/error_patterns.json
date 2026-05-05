@@ -1,0 +1,80 @@
+{
+  "ZeroDivisionError": {
+    "severity": "HIGH",
+    "hypothesis": "Division by zero. Suspected zero divisor: '{suspect}'.",
+    "guard_type": "zero_div",
+    "guard": "if {suspect} == 0:\n    raise ValueError('{suspect} must not be zero')"
+  },
+  "TypeError": {
+    "severity": "HIGH",
+    "hypothesis": "Type mismatch — {message}. Check argument types before the operation.",
+    "guard_type": null,
+    "guard": null
+  },
+  "AttributeError": {
+    "severity": "HIGH",
+    "hypothesis": "'{obj}' has no attribute '{attr}'. Ensure the variable is the expected type.",
+    "guard_type": "attr",
+    "guard": "if not hasattr({obj_var}, '{attr}'):\n    raise AttributeError('Expected {attr} on {obj}')"
+  },
+  "IndexError": {
+    "severity": "MEDIUM",
+    "hypothesis": "Index out of range — {message}. Validate list bounds before indexing.",
+    "guard_type": null,
+    "guard": "if idx >= len(collection):\n    raise IndexError('index out of range')"
+  },
+  "KeyError": {
+    "severity": "MEDIUM",
+    "hypothesis": "Missing dictionary key {message}. Use .get() or check key existence first.",
+    "guard_type": null,
+    "guard": "value = my_dict.get({message}, default_value)"
+  },
+  "ValueError": {
+    "severity": "MEDIUM",
+    "hypothesis": "Invalid value — {message}. Validate inputs before the operation.",
+    "guard_type": null,
+    "guard": null
+  },
+  "NameError": {
+    "severity": "HIGH",
+    "hypothesis": "Undefined name — {message}. Variable used before assignment.",
+    "guard_type": null,
+    "guard": null
+  },
+  "ImportError": {
+    "severity": "CRITICAL",
+    "hypothesis": "Missing module — {message}. Add to requirements.txt and install.",
+    "guard_type": null,
+    "guard": null
+  },
+  "ModuleNotFoundError": {
+    "severity": "CRITICAL",
+    "hypothesis": "Module not found — {message}. Add to requirements.txt and install.",
+    "guard_type": null,
+    "guard": null
+  },
+  "RuntimeError": {
+    "severity": "HIGH",
+    "hypothesis": "Runtime error — {message}. Check tensor shapes or loop invariants.",
+    "guard_type": null,
+    "guard": null
+  },
+  "RecursionError": {
+    "severity": "HIGH",
+    "hypothesis": "Infinite recursion. Add a base case or depth guard.",
+    "guard_type": null,
+    "guard": null
+  },
+  "StopIteration": {
+    "severity": "MEDIUM",
+    "hypothesis": "Iterator exhausted unexpectedly — {message}.",
+    "guard_type": null,
+    "guard": null
+  },
+  "AssertionError": {
+    "severity": "MEDIUM",
+    "hypothesis": "Assertion failed — {message}. The code reached an impossible state.",
+    "guard_type": null,
+    "guard": null
+  }
+}

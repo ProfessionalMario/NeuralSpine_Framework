@@ -1,0 +1,73 @@
+{
+  "type_keywords": {
+    "flask":     ["flask", "web app", "webapp", "jinja", "blueprint", "flask route"],
+    "fastapi":   ["fastapi", "fast api", "uvicorn", "async api", "openapi"],
+    "cli":       ["cli", "command line", "command-line", "terminal", "argparse", "click"],
+    "data":      ["pipeline", "data process", "etl", "pandas", "numpy", "csv", "dataset"],
+    "class_lib": ["class", "library", "lib", "package", "reusable", "oop", "object"],
+    "script":    ["script", "automat", "tool", "utility", "util"]
+  },
+  "templates": {
+    "flask": {
+      "label": "Flask Web App",
+      "description": "Python web application using the Flask framework",
+      "files": [
+        {"path": "config.py",        "role": "Application configuration (env vars, DB URI, secret key, debug flag).", "context_files": []},
+        {"path": "models.py",        "role": "SQLAlchemy ORM models matching the described data entities.",            "context_files": ["config.py"]},
+        {"path": "routes.py",        "role": "Flask Blueprint with all route handlers — GET, POST, PUT, DELETE.",      "context_files": ["config.py", "models.py"]},
+        {"path": "app.py",           "role": "Application factory — creates Flask app, registers blueprints, inits DB.", "context_files": ["config.py", "models.py", "routes.py"]},
+        {"path": "requirements.txt", "role": "pip requirements — Flask, Flask-SQLAlchemy, and any other libraries.",   "context_files": ["app.py"]}
+      ]
+    },
+    "fastapi": {
+      "label": "FastAPI Service",
+      "description": "Async Python REST API using FastAPI and Pydantic",
+      "files": [
+        {"path": "config.py",           "role": "Settings class using pydantic BaseSettings — env vars, DB URL, JWT secret.", "context_files": []},
+        {"path": "models.py",           "role": "SQLAlchemy ORM models or Pydantic schemas for the described entities.",       "context_files": ["config.py"]},
+        {"path": "routers/api.py",      "role": "APIRouter with all endpoint functions — request/response models included.",   "context_files": ["config.py", "models.py"]},
+        {"path": "main.py",             "role": "FastAPI app creation, router mounting, lifespan event, CORS middleware.",      "context_files": ["config.py", "models.py", "routers/api.py"]},
+        {"path": "requirements.txt",    "role": "pip requirements — fastapi, uvicorn, pydantic, and other libraries.",         "context_files": ["main.py"]}
+      ]
+    },
+    "cli": {
+      "label": "CLI Tool",
+      "description": "Command-line tool using argparse or click",
+      "files": [
+        {"path": "utils.py",         "role": "Shared helper functions and utilities.",                                    "context_files": []},
+        {"path": "cli.py",           "role": "All CLI commands / subcommands with argument parsing and help text.",       "context_files": ["utils.py"]},
+        {"path": "main.py",          "role": "Entry point — imports cli.py and runs the CLI. Includes __main__ guard.",  "context_files": ["utils.py", "cli.py"]},
+        {"path": "requirements.txt", "role": "pip requirements — click or argparse plus other libraries.",               "context_files": ["main.py"]}
+      ]
+    },
+    "script": {
+      "label": "Python Script",
+      "description": "Standalone Python script with helper utilities",
+      "files": [
+        {"path": "utils.py", "role": "Pure helper functions used by the main script — no side effects.",                 "context_files": []},
+        {"path": "main.py",  "role": "Main logic — orchestrates the described task. Includes __main__ guard.",           "context_files": ["utils.py"]}
+      ]
+    },
+    "class_lib": {
+      "label": "Class Library",
+      "description": "Reusable Python class library / package",
+      "files": [
+        {"path": "core.py",            "role": "Core classes and interfaces that implement the described functionality.", "context_files": []},
+        {"path": "utils.py",           "role": "Utility functions and helpers that support the core classes.",           "context_files": ["core.py"]},
+        {"path": "__init__.py",        "role": "Package init — exports the public API.",                                 "context_files": ["core.py", "utils.py"]},
+        {"path": "tests/test_core.py", "role": "Unit tests for the core classes using the unittest module.",             "context_files": ["core.py", "utils.py"]}
+      ]
+    },
+    "data": {
+      "label": "Data Pipeline",
+      "description": "Data processing pipeline with configurable stages",
+      "files": [
+        {"path": "config.py",         "role": "Pipeline configuration — input paths, output paths, stage flags, params.", "context_files": []},
+        {"path": "pipeline.py",       "role": "Pipeline stages — each stage is a function that takes and returns data.",  "context_files": ["config.py"]},
+        {"path": "utils.py",          "role": "I/O helpers, data validation, logging setup, and shared utilities.",       "context_files": ["config.py"]},
+        {"path": "main.py",           "role": "Entry point — loads config, runs the pipeline, saves output.",             "context_files": ["config.py", "pipeline.py", "utils.py"]},
+        {"path": "requirements.txt",  "role": "pip requirements — pandas, numpy, and other libraries.",                   "context_files": ["main.py"]}
+      ]
+    }
+  }
+}
